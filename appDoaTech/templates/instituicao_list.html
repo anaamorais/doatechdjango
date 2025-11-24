@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Lista de Instituição{% endblock %}
+{% block content %}
+<h2>Lista de Instituição</h2>
+<ul>
+    {% for instituicao in object_list %}
+    <li>{{ instituicao.nome }} - <a href="{% url 'instituicao_update' instituicao.pk %}">Editar</a> - <a href="{% url 'instituicao_delete' instituicao.pk %}">Excluir</a></li>
+    {% endfor %}
+</ul>
+<a href="{% url 'instituicao_create' %}">Novo instituição</a>
+{% endblock %}

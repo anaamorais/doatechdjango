@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Identificação{% endblock %}
+
+{% block content %}
+<div class="text-center mt-5">
+  <h2>Você gostaria de se identificar?</h2>
+  <p>Assim as ONGs poderão entrar em contato e mostrar o impacto das doações.</p>
+
+  <div class="mt-4">
+    <a href="{% url 'login' %}" class="btn btn-primary btn-lg me-2">Sim, quero me identificar</a>
+    <a href="{% url 'escolher_instituicao' %}" class="btn btn-secondary btn-lg">Não, entrar sem cadastro</a>
+  </div>
+</div>
+{% endblock %}

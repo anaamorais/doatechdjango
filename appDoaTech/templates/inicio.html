@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .welcome-title {
+        color: #1664A8; /* azul escuro */
+        font-weight: bold;
+        text-align: center;
+        margin-top: 20px;
+        font-size: 2rem;
+    }
+
+    .welcome-sub {
+        color: #333;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .btn-doatech {
+        background-color: #FFFFFF;
+        border: 2px solid #1664A8;
+        color: #1664A8;
+        width: 100%;
+        padding: 12px;
+        border-radius: 12px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        transition: 0.2s;
+    }
+
+    .btn-doatech:hover {
+        background-color: #1664A8;
+        color: white;
+    }
+
+    body {
+        background-color: #D2D1D1 !important; /* fundo cinza */
+    }
+</style>
+
+<div class="container">
+
+    <!-- Textos principais -->
+    <h2 class="welcome-title">Bem-vindo ao DoaTech</h2>
+
+    <p class="welcome-sub">
+        Você gostaria de se identificar para que as ONGs possam entrar em contato com você 
+        e fortalecer sua participação?
+    </p>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <!-- Botão: Já tenho login -->
+            <a href="{% url 'login' %}" class="btn btn-doatech">Já tenho login</a>
+
+            <!-- Botão: Quero me cadastrar -->
+            <a href="{% url 'cadastro' %}" class="btn btn-doatech">Quero me cadastrar</a>
+
+            <!-- Botão: Entrar sem login -->
+            <a href="{% url 'escolher_instituicao' %}" class="btn btn-doatech">Entrar sem login</a>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

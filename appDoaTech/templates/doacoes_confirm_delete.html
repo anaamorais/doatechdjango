@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Excluir doação{% endblock %}
+
+{% block content %}
+    <h2>Excluir doação</h2>
+
+    <p>Tem certeza de que deseja excluir a doação <strong>{{ object.nome }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirmar Exclusão</button>
+        <a href="{% url 'doacao_list' %}">Cancelar</a>
+    </form>
+{% endblock %}

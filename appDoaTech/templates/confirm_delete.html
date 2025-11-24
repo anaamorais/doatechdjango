@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Excluir {{ model_name }}{% endblock %}
+
+{% block content %}
+<h2>Excluir {{ model_name }}</h2>
+<p>Tem certeza de que deseja excluir <strong>{{ object }}</strong>?</p>
+
+<form method="post" class="mt-3">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+    <a href="{% url list_url %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

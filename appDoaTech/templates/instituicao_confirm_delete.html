@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Excluir Instituição{% endblock %}
+
+{% block content %}
+    <h2>Excluir Instituiçaõ</h2>
+
+    <p>Tem certeza de que deseja excluir o instituição <strong>{{ object.nome }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirmar Exclusão</button>
+        <a href="{% url 'instituicao_list' %}">Cancelar</a>
+    </form>
+{% endblock %}

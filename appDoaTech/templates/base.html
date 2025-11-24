@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #D2D1D1; /* Fundo cinza igual ao design */
+        }
+
+        .header-bar {
+            background-color: #9DB1CD; 
+            padding: 15px;
+            border-radius: 0 0 12px 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-bar h1 {
+            color: #1664A8;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header-logo {
+            height: 60px;
+        }
+
+        footer {
+            background-color: #9DB1CD;
+            color: #1664A8;
+            padding: 15px 0;
+            margin-top: 40px;
+            text-align: center;
+            border-radius: 12px 12px 0 0;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Cabeçalho novo baseado no design -->
+    <header class="header-bar mb-4">
+        <img src="{% static 'image/logoDoaTech.png' %}" alt="Logo DoaTech" class="header-logo">
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        © 2025 - DoaTech
+    </footer>
+
+</body>
+
+{% if user.is_staff %}
+    (menu aqui)
+{% endif %}
+
+</html>
+

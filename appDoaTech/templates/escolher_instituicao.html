@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Escolher Instituição{% endblock %}
+
+{% block content %}
+
+<style>
+    .titulo-principal {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1665AE;
+        margin-bottom: 5px;
+    }
+
+    .subtitulo {
+        color: #6c757d;
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+
+    .card-inst {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        transition: transform .2s;
+    }
+
+    .card-inst:hover {
+        transform: scale(1.02);
+    }
+
+    .btn-azul {
+        border: 2px solid #1665AE;
+        background-color: #E3F1FF;
+        color: #1665AE;
+        font-weight: 600;
+        border-radius: 12px;
+        padding: 10px 18px;
+        width: 100%;
+    }
+
+    .btn-azul:hover {
+        background-color: #d4e9ff;
+    }
+</style>
+
+<div class="container text-center">
+
+    <h1 class="titulo-principal">Escolha uma Instituição para Doar</h1>
+    <p class="subtitulo">Selecione a instituição para a qual deseja enviar sua doação.</p>
+
+    <div class="row justify-content-center">
+        {% for inst in instituicoes %}
+            <div class="col-md-4 mb-4">
+                <div class="card-inst">
+                    <h4 class="fw-bold">{{ inst.nome }}</h4>
+                    <p class="mb-1 text-muted">{{ inst.endereco }}</p>
+
+                    <p class="mt-2">
+                        <strong>Pix:</strong> {{ inst.chave_pix }}
+                    </p>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="instituicao_id" value="{{ inst.id }}">
+                        <button type="submit" class="btn-azul mt-3">
+                            Doar para esta instituição
+                        </button>
+                    </form>
+                </div>
+            </div>
+        {% empty %}
+            <p>Nenhuma instituição cadastrada ainda.</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

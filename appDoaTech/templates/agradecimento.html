@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Obrigado pela sua doação{% endblock %}
+
+{% block content %}
+<style> 
+    .login-title {
+        color: #145bb4;
+        font-weight: bold;
+        font-size: 2.5rem;
+        margin-bottom: 25px;
+    }
+
+    .login-btn {
+        background: #4d87c8;
+        color: white;
+        border: 2px solid #145bb4;
+        padding: 10px 40px;
+        border-radius: 20px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none; /* importante! */
+        display: inline-block;
+    }
+</style>
+
+<div class="text-center mt-5">
+    <h1 class="login-title">Obrigado pela sua doação!</h1>
+    <p>Sua contribuição fará a diferença para quem mais precisa ❤️</p>
+
+    <a href="{% url 'qr_scan' %}" class="login-btn">
+        Fazer outra doação
+    </a>
+</div>
+{% endblock %}
+

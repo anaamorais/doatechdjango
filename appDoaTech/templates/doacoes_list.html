@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Lista de Doação{% endblock %}
+{% block content %}
+<h2>Lista de Doações</h2>
+<ul>
+    {% for doacoes in object_list %}
+    <li>{{ doacoes.doador.nome }} - {{doacoes.instituicao.nome}}-<a href="{% url 'doacoes_update' doacoes.pk %}">Editar</a> - <a href="{% url 'doacoes_delete' doacoes.pk %}">Excluir</a></li>
+    {% endfor %}
+</ul>
+<a href="{% url 'doacoes_create' %}">Nova doação</a>
+{% endblock %}

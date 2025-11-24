@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<style>
+    .login-container {
+        background: #d9d9d9;
+        padding: 40px;
+        border-radius: 15px;
+        max-width: 450px;
+        margin: auto;
+        text-align: center;
+        box-shadow: 0 0 8px rgba(0,0,0,0.2);
+    }
+
+    .login-title {
+        color: #145bb4;
+        font-weight: bold;
+        font-size: 2.5rem;
+        margin-bottom: 25px;
+    }
+
+    .login-label {
+        color: #145bb4;
+        font-size: 1.2rem;
+        font-weight: 600;
+        display: block;
+        text-align: left;
+        margin-left: 12px;
+        margin-bottom: 5px;
+    }
+
+    .login-input {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #145bb4;
+        border-radius: 20px;
+        margin-bottom: 20px;
+        font-size: 1rem;
+    }
+
+    .login-btn {
+        background: #4d87c8;
+        color: white;
+        border: 2px solid #145bb4;
+        padding: 10px 40px;
+        border-radius: 20px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .login-btn:hover {
+        background: #3b75b2;
+    }
+
+    .login-link {
+        color: #145bb4;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .pill-btn {
+        border: 2px solid #145bb4;
+        padding: 5px 20px;
+        border-radius: 20px;
+        background: #d9d9d9;
+        color: #145bb4;
+        font-weight: bold;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 10px;
+    }
+
+    .pill-btn:hover {
+        background: #c2c2c2;
+    }
+</style>
+
+
+<div class="login-container">
+
+    <h1 class="login-title">LOGIN</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label class="login-label" for="id_username">Usuário:</label>
+        <input class="login-input" type="text" name="username" id="id_username">
+
+        <label class="login-label" for="id_password">Senha:</label>
+        <input class="login-input" type="password" name="password" id="id_password">
+
+        <button class="login-btn" type="submit">Entrar</button>
+    </form>
+
+    <p class="mt-4" style="font-size: 1.1rem; color:#145bb4;">
+        Não tem conta?
+        <a class="login-link" href="{% url 'cadastro' %}">Cadastre-se aqui</a>
+    </p>
+
+    <a href="{% url 'qr_scan' %}" class="pill-btn">Entrar sem login</a>
+
+</div>
+
+{% endblock %}
+
+
